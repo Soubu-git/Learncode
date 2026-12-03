@@ -1,4 +1,4 @@
-name: Deploy static test page to GitHub Pages
+name: Deploy Learncode to GitHub Pages
 
 on:
   push:
@@ -17,22 +17,31 @@ concurrency:
 
 jobs:
   build:
-    name: Build Pages artifact
+    name: Test and build Learncode
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify required test files
+      - name: Verify required files
         run: |
-          test -f test.html
+          test -f index.html
           test -f README.md
+          test -f about.md
+          test -f package.json
+
+      - name: Run automated tests
+        run: npm test
 
       - name: Prepare publication directory
         run: |
           mkdir -p public
-          cp test.html public/test.html
+          cp index.html public/index.html
           cp README.md public/README.md
+          cp about.md public/about.md
+          cp test.html public/test.html
+          cp -R css public/css
+          cp -R js public/js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

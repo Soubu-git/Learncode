@@ -1,77 +1,86 @@
 # Learncode
 
+## プロジェクト名
+
+Learncode — PythonとC#を理解し、コードを入力し、テストと間隔反復で定着させる学習Webアプリです。
+
 ## リポジトリの目的
 
-Learncodeリポジトリの目的は、まずGitHub Pagesで静的Webサイトを公開できる状態を確認することです。
-このリポジトリには現在、公開テスト用のページだけを配置しています。
+ブラウザのみで動作する静的学習環境を提供し、GitHub Pagesで公開します。学習データはブラウザのlocalStorageに保存し、JSONでバックアップできます。
 
-将来Learncode本体を追加する際にも、このテストページは独立したファイルとして扱えます。
+## 主な構成
 
-## test.html
+- `index.html`：アプリの入口
+- `css/`：ダークテーマとレスポンシブレイアウト
+- `js/app.js`：画面統合と操作
+- `js/router.js`：ハッシュルーティング
+- `js/storage.js`：保存・復元・JSON管理
+- `js/review.js`：間隔反復ロジック
+- `js/evaluation.js`：テキストとコードの判定
+- `js/data-curriculum.js`：Python/C#カリキュラムデータ
+- `tests/`：自動テスト
+- `test.html`：以前の公開テストページ
+- `about.md`：正式仕様書
 
-`test.html` は外部ライブラリを使用しない単一HTMLファイルです。ダークテーマの公開テストページとして、現在の日時、JavaScriptの動作状態、再読み込みボタンを表示します。
+## 簡易認証について
+
+GitHub Pages上ではクライアント側の簡易認証のみ利用できます。設定画面で利用者がパスワードを設定できます。ソースコード解析やブラウザ操作で突破される可能性があり、教材の秘匿、本格的な認証、サーバー側のアクセス制御には使用できません。実際のパスワードはリポジトリに保存されません。
 
 ## ローカルでの確認方法
 
-### 方法1: ブラウザで直接開く
-
-リポジトリ内の `test.html` をブラウザにドラッグ＆ドロップするか、ファイルをダブルクリックして開いてください。
-
-### 方法2: ローカルHTTPサーバーを使用する
-
-リポジトリのフォルダでターミナルを開き、次を実行します。
+リポジトリのフォルダで次を実行します。
 
 ```powershell
 python -m http.server 8000
 ```
 
-ブラウザで <http://localhost:8000/test.html> を開いてください。
+ブラウザで <http://localhost:8000/index.html> を開きます。
+
+自動テスト:
+
+```powershell
+npm.cmd test
+```
 
 ## GitHubへのアップロード方法
 
-初回のみ、次の手順でアップロードできます。`main`ブランチがローカルにない場合は、次のコマンドで作成します。
+変更を確認してからアップロードします。
 
 ```powershell
-git branch -M main
-git add test.html README.md .github/workflows/deploy.yml
-git commit -m "Add GitHub Pages test page"
-git push -u origin main
+git status
+git add .
+git commit -m "Update Learncode"
+git push origin main
 ```
 
-すでにコミット済みの変更がある場合は、上記の`git add`と`git commit`を環境に合わせて実行してください。ワークフローは`main`ブランチへのpushを契機に実行されます。
-
-既存の変更がある場合は、無関係な変更を含めてコミットしないよう確認してください。GitHubへのログインや認証が必要な場合は、ブラウザまたはGit Credential Managerを使用し、利用者自身が安全に認証してください。
+認証が必要な場合は、ブラウザまたはGit Credential Managerを利用して利用者自身で認証してください。
 
 ## GitHub Pagesの有効化手順
 
 1. GitHubリポジトリを開きます。
 2. **Settings** を開きます。
 3. 左メニューの **Pages** を選択します。
-4. **Build and deployment** の **Source** で **GitHub Actions** を選択します。
-5. 初回にmainへpushすると、リポジトリ内の **Actions** ワークフローがGitHub Pagesへデプロイします。
-
-GitHub PagesのSourceをGitHub Actionsに設定しない場合でも、ワークフローが設定を案内することがあります。設定は利用者自身で行ってください。
+4. **Build and deployment** の **Source** に **GitHub Actions** を選択します。
+5. mainブランチへpushするとワークフローがテストとデプロイを実行します。
 
 ## デプロイ結果の確認方法
 
-GitHubリポジトリの **Actions** タブを開き、**Deploy static test page to GitHub Pages** ワークフローを確認します。`build` と `deploy` のジョブが成功したことを確認してください。失敗した場合はジョブを開き、ログに表示されたエラーを確認できます。
+リポジトリの **Actions** タブを開き、**Deploy Learncode to GitHub Pages** を確認します。テスト、Pages artifactアップロード、デプロイジョブが成功していることを確認してください。
 
-## 公開URLの確認方法
+## 公開URL
 
-デプロイ成功後、リポジトリの **Settings > Pages** に表示される公開URLを確認します。通常、公開URLの末尾に `/test.html` を付けて次の形式で表示します。
+リポジトリが `Soubu-git/Learncode` の場合、通常の公開URLは次のとおりです。
 
 ```text
-https://<ユーザー名>.github.io/Learncode/test.html
+https://soubu-git.github.io/Learncode/
 ```
 
-このリポジトリではリモートが `Soubu-git/Learncode.git` のため、公開URLは通常次の形式です。
+テストページは次にあります。
 
 ```text
 https://soubu-git.github.io/Learncode/test.html
 ```
 
-リポジトリ名やPages設定によってURLが変わる場合があります。
+## 実行環境の制限
 
-## 今回実装しない機能
-
-Learncode本体、ログイン、認証、学習・復習機能、学習データ保存、教材、外部APIは今回の実装範囲外です。
+Pythonコードの実行は、必要時にPyodideをCDNから読み込む方式です。ネットワーク、ブラウザ、容量制限により読み込み失敗があり得ます。C#実行環境は初期版では未対応であり、実行できないことを明示しています。

@@ -1,0 +1,14 @@
+#app { min-height:100vh; }
+.app-shell { min-height:100vh; display:grid; grid-template-columns:240px minmax(0,1fr); }
+.sidebar { position:sticky; top:0; height:100vh; padding:24px 16px; border-right:1px solid var(--line); background:#13161a; }
+.brand { display:flex; align-items:center; gap:10px; margin:0 8px 24px; font-size:20px; font-weight:800; }
+.brand-mark { width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+.nav-list { display:grid; gap:4px; }
+.nav-link { display:block; padding:10px 12px; border-radius:7px; color:var(--muted); text-decoration:none; }
+.nav-link:hover,.nav-link.active { background:var(--panel-2); color:var(--text); }
+.main { min-width:0; }
+.topbar { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 32px; border-bottom:1px solid var(--line); }
+.content { width:min(1180px,calc(100% - 64px)); margin:32px auto 64px; }
+.auth-screen { min-height:100vh; display:grid; place-items:center; padding:24px; }
+.auth-card { width:min(440px,100%); }
+.login-grid { display:grid; gap:12px; }
